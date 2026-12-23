@@ -1,0 +1,41 @@
+# Every entry appears in the logo wall on the home page.
+# Entries with "text" also appear on /aether-deployments/.
+- name: ARA
+  logo: /wp-content/uploads/sites/11/2024/08/ARA_logo4-01-1.png
+- name: Deutsche Telekom
+  logo: /wp-content/uploads/sites/11/2025/06/Deutsche-Telekom-Logo.png
+  text: First fully disaggregated 5G field trial, interconnecting components from over 8 vendors with SD-RAN.
+  links:
+    - {name: Watch the video, url: 'https://www.youtube.com/watch?v=FwOLEjALDaQ&t=11s'}
+- name: Canonical
+  logo: /wp-content/uploads/sites/11/2024/05/Canonical_logo_2023.svg
+  text: Charmed Aether SD-Core simplifies the operation of a private 5G network, enabling enterprises to host their own edge applications.
+  links:
+    - {name: Read the blog post, url: /blog/2024/10/build-your-private-5g-network-with-charmed-aether-sd-core/}
+- name: Cornell University
+  logo: /wp-content/uploads/sites/11/2025/06/Cornell-University-Logo.png
+- name: CPQD
+  logo: /wp-content/uploads/sites/11/2025/06/CPQD-Logo.png
+- name: GS Lab | GAVS
+  logo: /wp-content/uploads/sites/11/2025/06/GSLab-Logo.png
+  text: Aether has been deployed for a range of customer use cases including MVNOs, private LTE, infrastructure and application companies.
+  links:
+    - {name: Read the blog post, url: /blog/2025/04/gs-lab-gavs-and-aether-spearheading-5g-innovation-across-industries/}
+- name: Intel
+  logo: /wp-content/uploads/sites/11/2024/05/NEW-Intel-Logo-Sept-2020.png
+- name: IOS-MCN
+  logo: /wp-content/uploads/sites/11/2025/06/IOS-MCN-Logo.jpg
+  text: Building capabilities on SD-Core including voice calling support, a management layer and scaling/testing.
+  links:
+    - {name: Watch the video, url: 'https://www.youtube.com/watch?v=KkZK0agh1pA&t=22s'}
+- name: Monogoto
+  logo: /wp-content/uploads/sites/11/2025/06/Monogoto-Logo.png
+  text: Integrated Aether into its global connectivity cloud, providing developers with a powerful new component to establish and manage private 4G/5G networks with ease.
+  links:
+    - {name: Watch the video, url: 'https://www.youtube.com/watch?v=S9CNb10sR1w'}
+    - {name: Read the press release, url: 'https://www.ksnt.com/business/press-releases/cision/20250304LN31560/monogoto-announces-adoption-of-aether-open-source-to-power-next-generation-private-4g-and-5g-networks-at-mwc-barcelona/'}
+- name: ngKore
+  logo: /wp-content/uploads/sites/11/2025/06/ngKore-Logo.jpg
+  text: Using Aether SD-Core as a foundation for developing advanced R&D workflows that demonstrate its robustness in complex, large-scale deployment scenarios.
+  links:
+    - {name: Read the blog post, url: /blog/2025/05/journey-of-ngkore-and-aether-sd-core/}

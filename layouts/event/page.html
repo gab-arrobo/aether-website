@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article>
+  <header class="page-head post"><div class="wrap narrow">
+    <p class="meta"><a href="{{ .CurrentSection.RelPermalink }}">Events</a> · {{ partial "event-date.html" . }}{{ with .Params.time }} · {{ . }}{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+  </div></header>
+  <div class="wrap narrow prose section">{{ .Content }}
+  {{ with .Params.website }}<p><a href="{{ . }}">Event website</a></p>{{ end }}</div>
+</article>
+{{ end }}

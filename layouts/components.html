@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap section">{{ partial "component-list.html" . }}</div>
+<div class="wrap section"><figure class="diagram">{{ partial "img.html" (dict "src" .Params.diagram.src "alt" .Params.diagram.alt "width" 1100) }}</figure></div>
+{{ end }}

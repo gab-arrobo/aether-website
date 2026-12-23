@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="{{ "images/aether-white.svg" | relURL }}" alt="Aether" width="178" height="32" loading="lazy">
+        <p><a href="https://www.linuxfoundation.org/">A Linux Foundation Project</a></p>
+      </div>
+      <nav aria-label="Components"><h2>Components</h2>
+        {{- range slice "sd-core" "sd-ran" "onramp" "smart-5g" }}{{ with site.GetPage . }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+      </nav>
+      <nav aria-label="Community"><h2>Community</h2>
+        <a href="https://github.com/opennetworkinglab">GitHub</a>
+        <a href="https://onf-community.slack.com">Slack</a>
+        <a href="https://wiki.aetherproject.org">Wiki</a>
+        <a href="https://zoom-lfx.platform.linuxfoundation.org/meetings/aether-fund">Meetings</a>
+      </nav>
+      <nav aria-label="Project"><h2>Project</h2>
+        <a href="{{ "contact-us/" | relURL }}">Contact us</a>
+        <a href="mailto:{{ site.Params.supportEmail }}">Member support</a>
+        <a href="{{ "wp-content/uploads/sites/11/2024/06/Aether_brand_guide.pdf" | relURL }}">Brand guidelines</a>
+        <a href="{{ "wp-content/uploads/sites/11/2024/06/Aether-Logos-20240621T151109Z-001.zip" | relURL }}">Logo files</a>
+      </nav>
+    </div>
+    <p class="legal"><span>Copyright © {{ now.Year }} Aether</span>
+      <a href="https://lfprojects.org/policies/privacy-policy/">Privacy policy</a>
+      <a href="https://lfprojects.org/policies/code-of-conduct/">Code of conduct</a></p>
+  </div>
+</footer>

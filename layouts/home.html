@@ -1,0 +1,38 @@
+{{ define "main" }}
+<section class="hero"><div class="wrap">
+  <h1>Open source 5G, built for the edge</h1>
+  <p class="lede">Aether combines a cloud native mobile core and an O-RAN compliant RAN on a Kubernetes-based edge cloud. Start with a small deployment, then scale up to many sites.</p>
+  <p class="actions"><a class="btn" href="{{ site.Params.docsURL }}">Deploy with OnRamp</a><a class="btn ghost" href="{{ site.Params.joinURL }}">Become a member</a></p>
+  {{ partial "architecture.html" . }}
+</div></section>
+
+<section class="wrap section">
+  <h2>Four projects, one platform</h2>
+  {{ partial "component-list.html" . }}
+</section>
+
+<section class="band"><div class="wrap section">
+  <h2>Who builds on Aether</h2>
+  <p class="intro">Teams use one or more Aether components as a foundation for commercial products, research and technical demonstrations. <a href="{{ "aether-deployments/" | relURL }}">See the deployments</a></p>
+  <ul class="logos">{{ range hugo.Data.deployments }}<li>{{ partial "img.html" (dict "src" .logo "alt" .name "width" 200) }}</li>{{ end }}</ul>
+</div></section>
+
+<section class="wrap section">
+  <div class="head-row"><h2>Latest news</h2><a href="{{ "news/" | relURL }}">All news</a></div>
+  <ul class="latest">
+    {{- range first 3 (partial "posts.html" .) }}
+    <li><a href="{{ .RelPermalink }}"><p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p><h3>{{ .Title }}</h3><p>{{ .Summary | plainify | htmlUnescape | truncate 150 }}</p></a></li>
+    {{- end }}
+  </ul>
+</section>
+
+<section class="wrap section split about">
+  <div>
+    {{ partial "img.html" (dict "src" "/wp-content/uploads/sites/11/2024/08/lf-stacked-color.png" "alt" "The Linux Foundation" "width" 220) }}
+    <h2>An independent project of the Linux Foundation</h2>
+    <p>Originally created by the Open Networking Foundation, Aether was established as an independent directed fund and project of the Linux Foundation in February 2024. <a href="https://www.linuxfoundation.org/press/onf-merges-market-leading-portfolio-of-networking-projects-into-linux-foundation">Read the press release</a></p>
+    <p class="actions"><a class="btn" href="{{ "contact-us/" | relURL }}">Get involved</a></p>
+  </div>
+  {{ partial "video.html" (dict "id" "oXTVZmm2mY0" "title" "Watch the Aether video") }}
+</section>
+{{ end }}

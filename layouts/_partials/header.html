@@ -1,0 +1,14 @@
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ site.Home.RelPermalink }}"><img src="{{ "images/aether.svg" | relURL }}" alt="Aether home" width="156" height="28"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      {{- $page := . }}
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) (and (eq .Name "News") (eq $page.Type "post")) (and (eq .Name "Components") (eq $page.Layout "component")) }} aria-current="true"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      <a href="{{ "search/" | relURL }}">Search</a>
+      <a class="btn small" href="{{ site.Params.joinURL }}">Become a member</a>
+    </nav>
+  </div>
+</header>

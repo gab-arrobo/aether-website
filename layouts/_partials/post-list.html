@@ -1,0 +1,15 @@
+{{- /* Context: a page collection. Renders it grouped by year. */ -}}
+{{- range .GroupByDate "2006" }}
+<section class="year">
+  <h2>{{ .Key }}</h2>
+  <ul class="entries">
+    {{- range .Pages }}
+    <li><a href="{{ .RelPermalink }}">
+      <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2" }}</time>{{ with .CurrentSection }} · {{ .Params.singular }}{{ end }}</p>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Summary | plainify | htmlUnescape | truncate 170 }}</p>
+    </a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

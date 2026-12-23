@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap section"><ul class="deployments">
+  {{- range where hugo.Data.deployments "text" "ne" nil }}
+  <li><div class="logo">{{ partial "img.html" (dict "src" .logo "alt" "" "width" 220) }}</div>
+    <div><h2>{{ .name }}</h2><p>{{ .text }}</p>
+    <p class="links">{{ range .links }}{{ $u := .url }}{{ if strings.HasPrefix $u "/" }}{{ $u = strings.TrimPrefix "/" $u | relURL }}{{ end }}<a href="{{ $u }}">{{ .name }}</a>{{ end }}</p></div></li>
+  {{- end }}
+</ul></div>
+{{ end }}

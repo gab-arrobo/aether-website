@@ -1,0 +1,10 @@
+{{- $src := .Destination -}}
+{{- if strings.HasPrefix $src "/" -}}
+  {{- $r := resources.Get $src -}}
+  {{- $tall := false }}{{ with $r }}{{ if ne .MediaType.SubType "svg" }}{{ $tall = ge .Height (mul .Width 0.95) }}{{ end }}{{ end -}}
+  {{- if .IsBlock -}}
+    <figure{{ if $tall }} class="portrait"{{ end }}>{{ partial "img.html" (dict "src" $src "alt" .Text "width" (cond $tall 320 760)) }}</figure>
+  {{- else -}}
+    {{ partial "img.html" (dict "src" $src "alt" .Text "width" 220 "class" "float") }}
+  {{- end -}}
+{{- else -}}<img src="{{ $src }}" alt="{{ .Text }}" loading="lazy">{{- end -}}

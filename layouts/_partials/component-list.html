@@ -1,0 +1,5 @@
+<ul class="components">
+  {{- range slice "sd-core" "sd-ran" "onramp" "smart-5g" }}{{ with site.GetPage . }}
+  <li><a href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3><p>{{ .Params.short }}</p></a></li>
+  {{- end }}{{ end }}
+</ul>

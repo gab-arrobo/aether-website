@@ -1,0 +1,6 @@
+<ul class="resources">
+  {{- range . }}
+  {{- $u := .url }}{{ if strings.HasPrefix $u "/" }}{{ $u = strings.TrimPrefix "/" $u | relURL }}{{ end }}
+  <li><a href="{{ $u }}"><span>{{ .name }}</span>{{ with .kind }}<small>{{ . }}</small>{{ end }}</a>{{ with .text }}<p>{{ . }}</p>{{ end }}</li>
+  {{- end }}
+</ul>

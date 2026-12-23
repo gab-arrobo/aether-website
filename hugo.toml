@@ -1,0 +1,83 @@
+baseURL = 'https://aetherproject.org/'
+locale = 'en-us'
+title = 'Aether Project'
+enableRobotsTXT = true
+disableKinds = ['taxonomy']
+
+[params]
+  description = 'Aether is an open source 5G platform designed for the edge, with a cloud native mobile core and an O-RAN compliant RAN.'
+  email = 'info@aetherproject.org'
+  supportEmail = 'support@aetherproject.org'
+  joinURL = 'https://enrollment.lfx.linuxfoundation.org/?project=aether-fund'
+  docsURL = 'https://docs.aetherproject.org/onramp/overview.html'
+  newsSections = ['blog', 'press-release', 'news-article']
+
+[taxonomies]
+  tag = 'tags'
+
+# These patterns reproduce the URLs of the previous WordPress site.
+[permalinks.page]
+  blog = '/blog/:year/:month/:contentbasename/'
+  press-release = '/press-release/:year/:month/:contentbasename/'
+  news-article = '/news-article/:year/:month/:contentbasename/'
+[permalinks.term]
+  tags = '/tag/:slug/'
+
+[[cascade]]
+  type = 'post'
+  [cascade.target]
+    path = '{/blog,/press-release,/news-article}/**'
+
+[outputFormats.search]
+  mediaType = 'application/json'
+  baseName = 'search'
+  isPlainText = true
+  notAlternative = true
+[outputs]
+  home = ['html', 'rss', 'search']
+  section = ['html']
+  term = ['html']
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+# Uploads are published as-is and are also available for image processing.
+[module]
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = 'static/wp-content'
+    target = 'assets/wp-content'
+
+[[menus.main]]
+  name = 'Components'
+  pageRef = '/projects'
+  weight = 1
+[[menus.main]]
+  name = 'Deployments'
+  pageRef = '/aether-deployments'
+  weight = 2
+[[menus.main]]
+  name = 'News'
+  pageRef = '/news'
+  weight = 3
+[[menus.main]]
+  name = 'Events'
+  pageRef = '/event'
+  weight = 4
+[[menus.main]]
+  name = 'Resources'
+  pageRef = '/resources'
+  weight = 5
+[[menus.main]]
+  name = 'Leadership'
+  pageRef = '/leadership'
+  weight = 6
+[[menus.main]]
+  name = 'FAQ'
+  pageRef = '/faq'
+  weight = 7

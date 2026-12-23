@@ -1,0 +1,4 @@
+{{ define "main" }}
+<header class="page-head"><div class="wrap"><h1>Tagged {{ .Title }}</h1></div></header>
+<div class="wrap section">{{ partial "post-list.html" .RegularPages }}</div>
+{{ end }}

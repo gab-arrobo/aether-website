@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap section">
+  <h2>Technical Steering Team</h2>
+  <ul class="people">
+    {{- range hugo.Data.tst }}
+    <li>{{ with resources.Get (strings.TrimPrefix "/" .photo) }}{{ $i := .Fill "480x480 webp q82 Top" }}<img src="{{ $i.RelPermalink }}" alt="" width="240" height="240" loading="lazy">{{ else }}{{ errorf "photo not found: %s" .photo }}{{ end }}
+      <h3>{{ .name }}</h3><p>{{ .affiliation }}{{ with .role }} ({{ . }}){{ end }}</p></li>
+    {{- end }}
+  </ul>
+  <div class="prose">{{ .Content }}</div>
+</div>
+{{ end }}

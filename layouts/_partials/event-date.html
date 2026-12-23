@@ -1,0 +1,6 @@
+{{- $s := time.AsTime .Params.start }}{{ $e := time.AsTime (.Params.end | default .Params.start) -}}
+<time datetime="{{ $s.Format "2006-01-02" }}">
+{{- if eq $s $e }}{{ $s.Format "January 2, 2006" }}
+{{- else if eq $s.Month $e.Month }}{{ $s.Format "January 2" }}–{{ $e.Format "2, 2006" }}
+{{- else }}{{ $s.Format "January 2" }} – {{ $e.Format "January 2, 2006" }}{{ end -}}
+</time>

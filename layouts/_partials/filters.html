@@ -1,0 +1,6 @@
+<nav class="filters" aria-label="News categories">
+  {{- $page := . }}
+  {{- range slice "news" "blog" "press-release" "news-article" }}{{ with site.GetPage (printf "/%s" .) }}
+  <a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .Params.filter | default .Title }}</a>
+  {{- end }}{{ end }}
+</nav>

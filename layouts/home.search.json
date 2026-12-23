@@ -1,0 +1,5 @@
+{{- $out := slice -}}
+{{- range where site.RegularPages "Params.nosearch" "ne" true -}}
+{{- $out = $out | append (dict "t" .Title "u" .RelPermalink "d" (cond (eq .Type "post") (.Date.Format "January 2, 2006") "") "c" (printf "%s %s" (.Params.lede | default "" | markdownify | plainify) .Plain | htmlUnescape | strings.TrimSpace)) -}}
+{{- end -}}
+{{- $out | jsonify -}}

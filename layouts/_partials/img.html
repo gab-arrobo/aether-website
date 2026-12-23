@@ -1,0 +1,12 @@
+{{- /* Responsive image. Args: src (site-absolute path), alt, width (max display px), class, eager. */ -}}
+{{- $w := .width | default 800 -}}
+{{- with resources.Get (strings.TrimPrefix "/" .src) -}}
+  {{- if eq .MediaType.SubType "svg" -}}
+  <img src="{{ .RelPermalink }}" alt="{{ $.alt }}"{{ with $.class }} class="{{ . }}"{{ end }} loading="lazy">
+  {{- else -}}
+  {{- $one := . }}{{ $two := . -}}
+  {{- $one = .Resize (printf "%dx webp q85" (int (math.Min .Width $w))) -}}
+  {{- $two = .Resize (printf "%dx webp q80" (int (math.Min .Width (mul $w 2)))) -}}
+  <img src="{{ $one.RelPermalink }}" srcset="{{ $one.RelPermalink }} {{ $one.Width }}w{{ if ne $one.Width $two.Width }}, {{ $two.RelPermalink }} {{ $two.Width }}w{{ end }}" sizes="(max-width: {{ $w }}px) 100vw, {{ $w }}px" width="{{ $one.Width }}" height="{{ $one.Height }}" alt="{{ $.alt }}"{{ with $.class }} class="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  {{- end -}}
+{{- else -}}{{ errorf "image not found: %s" .src }}{{- end -}}

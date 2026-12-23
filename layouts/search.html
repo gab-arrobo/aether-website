@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap narrow section">
+  <form class="search" role="search" data-index="{{ (site.Home.OutputFormats.Get "search").RelPermalink }}">
+    <label for="q">Search pages, news and events</label>
+    <input id="q" name="q" type="search" autocomplete="off">
+  </form>
+  <p id="search-status" role="status"></p>
+  <ul id="search-results" class="entries"></ul>
+  <noscript><p>Search needs JavaScript. You can browse <a href="{{ "news/" | relURL }}">all news</a> instead.</p></noscript>
+</div>
+{{ end }}

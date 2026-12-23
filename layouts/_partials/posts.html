@@ -1,0 +1,2 @@
+{{- /* All news items, newest first. */ -}}
+{{- return (where site.RegularPages "Section" "in" site.Params.newsSections).ByDate.Reverse -}}

@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article>
+  <header class="page-head post"><div class="wrap narrow">
+    <p class="meta"><a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Params.singular }}</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+    <h1>{{ .Title }}</h1>
+  </div></header>
+  <div class="wrap narrow prose section">{{ .Content }}</div>
+  {{ with .GetTerms "tags" }}<div class="wrap narrow"><p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}</p></div>{{ end }}
+</article>
+{{ $posts := partial "posts.html" . }}
+<nav class="wrap narrow prevnext" aria-label="More news">
+  {{ with $posts.Next . }}<a href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>{{ end }}
+  {{ with $posts.Prev . }}<a href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>{{ end }}
+</nav>
+{{ end }}

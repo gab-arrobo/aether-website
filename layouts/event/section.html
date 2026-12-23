@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap section">
+  {{ $today := now.Format "2006-01-02" }}
+  {{ $up := slice }}{{ $past := slice }}
+  {{ range sort .RegularPages "Params.start" "desc" }}
+    {{ if ge ((time.AsTime (.Params.end | default .Params.start)).Format "2006-01-02") $today }}{{ $up = $up | append . }}{{ else }}{{ $past = $past | append . }}{{ end }}
+  {{ end }}
+  {{ range slice (dict "t" "Upcoming" "p" (collections.Reverse $up)) (dict "t" "Past events" "p" $past) }}
+  <section class="year">
+    <h2>{{ .t }}</h2>
+    {{ with .p }}
+    <ul class="entries">
+      {{ range . }}<li><a href="{{ .RelPermalink }}">
+        <p class="meta">{{ partial "event-date.html" . }}</p><h3>{{ .Title }}</h3>
+        <p>{{ .Plain | htmlUnescape | truncate 170 }}</p></a></li>{{ end }}
+    </ul>
+    {{ else }}<p>No events are scheduled right now. The <a href="https://zoom-lfx.platform.linuxfoundation.org/meetings/aether-fund">project meetings</a> are public and open to all.</p>{{ end }}
+  </section>
+  {{ end }}
+</div>
+{{ end }}

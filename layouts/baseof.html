@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $desc := .Params.description | default (cond .IsHome site.Params.description (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 155)) | default site.Params.description }}
+  {{- $title := cond .IsHome "Aether Project: open source 5G for the edge" (printf "%s | %s" .Title site.Title) }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if eq .Type "post" }}article{{ else }}website{{ end }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  {{- with resources.Get "wp-content/uploads/sites/11/2024/05/Aether-Arch_1705076294.webp" }}
+  <meta property="og:image" content="{{ (.Resize "1200x png").Permalink }}">
+  {{- end }}
+  <link rel="icon" href="{{ "favicon.png" | relURL }}" type="image/png">
+  <link rel="preload" href="{{ "fonts/archivo.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:Archivo;src:url("{{ "fonts/archivo.woff2" | relURL }}") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}</style>
+  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{- end }}
+  {{- with resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{- end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{ partial "header.html" . }}
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  {{ partial "footer.html" . }}
+</body>
+</html>
